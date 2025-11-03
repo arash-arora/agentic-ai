@@ -1,0 +1,5 @@
+langgraph
+langchain_text_splitters
+langchain_core
+langchain_groq
+sentence_transformers
