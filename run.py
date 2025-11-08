@@ -164,11 +164,17 @@ class AgenticRAG:
         return final_state["answer"]
 
 if __name__ == "__main__":
+    from dotenv import load_dotenv
+    load_dotenv()
     api_key = os.getenv("GROQ_API_KEY")
     agent = AgenticRAG(api_key=api_key)
 
-    question = input("\n🩺 Ask a medical question: ")
-    answer = agent.ask(question)
+    while True:
+        question = input("\n🩺 Ask a medical question: ")
+        answer = agent.ask(question)
+        print("\n--- 🧠 Final Answer ---\n")
+        print(answer)
+        keep_running = input("\nPress c to continue: ")
+        if keep_running != "c":
+            break
 
-    print("\n--- 🧠 Final Answer ---\n")
-    print(answer)
